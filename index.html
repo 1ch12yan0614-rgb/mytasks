@@ -42,12 +42,26 @@
     .date-badge { font-size: 12px; color: var(--text-sub); font-weight: 500; }
     .sync-badge { font-size: 11px; color: var(--primary); font-weight: 600; background: var(--primary-light); padding: 1px 6px; border-radius: 6px; display: none; }
 
-    .tab-bar { display: flex; background: #EAECEF; border-radius: 10px; padding: 2px; margin-bottom: 8px; }
-    .tab-btn { flex: 1; padding: 6px 0; font-size: 13px; font-weight: 600; text-align: center; border: none; background: transparent; border-radius: 8px; cursor: pointer; color: var(--text-sub); transition: all 0.2s; }
+    .tab-bar { display: flex; background: #EAECEF; border-radius: 10px; padding: 2px; margin-bottom: 8px; gap: 2px; }
+    .tab-btn {
+      flex: 1;
+      padding: 6.5px 3px;
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
+      font-weight: 600;
+      text-align: center;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.wide-tab { flex: 1.35; }
     .tab-btn.active { background: #FFFFFF; color: var(--text-main); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 
     .section-title { font-size: 12px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 4px 6px 4px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    
+
     .task-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: 0 2px 8px rgba(0,0,0,0.02); margin-bottom: 7px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; user-select: none; }
     .task-main { padding: 9px 12px; display: flex; align-items: center; gap: 10px; }
 
@@ -59,45 +73,16 @@
     .check-btn svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.5); transition: all 0.2s; }
     .check-btn.checked { background-color: #22C55E; border-color: #22C55E; }
     .check-btn.checked svg { opacity: 1; transform: scale(1); }
-    
+
     .task-content { flex: 1; min-width: 0; cursor: pointer; }
-
-    .task-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.35;
-    }
-
+    .task-title { font-size: 14px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
     .task-card.is-done .task-title { color: var(--text-sub); text-decoration: line-through; }
-    
-    .task-memo-preview { 
-      font-size: 11.5px; 
-      color: var(--text-sub); 
-      margin-top: 2px; 
-      display: flex; 
-      align-items: center; 
-      gap: 4px; 
-      white-space: nowrap; 
-      overflow: hidden; 
-      text-overflow: ellipsis; 
-    }
-    .task-memo-preview svg {
-      width: 12px;
-      height: 12px;
-      stroke: var(--text-sub);
-      flex-shrink: 0;
-    }
-    .task-memo-preview span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+
+    .task-memo-preview { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-memo-preview svg { width: 12px; height: 12px; stroke: var(--text-sub); flex-shrink: 0; }
+    .task-memo-preview span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .task-meta { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; color: var(--text-sub); flex-wrap: wrap; }
-    
+
     .date-tag { font-weight: 700; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; display: inline-flex; align-items: center; }
     .tag-today { background: #DCFCE7; color: #15803D; }
     .tag-tomorrow { background: #E0E7FF; color: #3730A3; }
@@ -106,17 +91,7 @@
     .subtask-badge { background: var(--primary-light); color: var(--primary); padding: 1px 6px; border-radius: 6px; font-weight: 600; font-size: 10px; display: inline-flex; align-items: center; gap: 3px; }
     .repeat-badge { background: #F3E8FF; color: #7E22CE; padding: 1px 6px; border-radius: 6px; font-weight: 600; font-size: 10px; display: inline-flex; align-items: center; gap: 3px; }
     .time-badge { background: #FEF3C7; color: #B45309; padding: 1px 6px; border-radius: 6px; font-weight: 700; font-size: 10px; display: inline-flex; align-items: center; gap: 3px; }
-
-    .meta-badge-icon {
-      width: 10.5px;
-      height: 10.5px;
-      stroke-width: 2.2;
-      stroke: currentColor;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
+    .meta-badge-icon { width: 10.5px; height: 10.5px; stroke-width: 2.2; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
     .card-actions { display: flex; align-items: center; gap: 4px; }
     .edit-icon-btn { background: none; border: none; padding: 4px; cursor: pointer; color: #9CA3AF; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
@@ -178,7 +153,7 @@
     .input-textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
     .form-row { display: flex; gap: 8px; }
     .form-row .form-group { flex: 1; }
-    
+
     .time-picker-wrap { display: flex; gap: 4px; align-items: center; }
     .time-picker-wrap select { flex: 1; padding: 10px 6px; font-size: 13.5px; text-align: center; }
     .time-colon { font-weight: 700; color: var(--text-sub); font-size: 14px; }
@@ -189,56 +164,17 @@
     .btn-submit { background: var(--primary); color: #FFF; }
     .btn-delete { background: #FEE2E2; color: #DC2626; flex: 0.6; }
 
-    /* ==========================================
-       デイリーメモ（カテゴリー1段収容・複数選択・検索UI）
-    ========================================== */
+    /* デイリーメモ */
     .daily-note-container { display: flex; flex-direction: column; gap: 12px; }
     .today-note-card { background: var(--card-bg); border-radius: var(--radius); padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
     .today-note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .today-note-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
     .note-status { font-size: 11.5px; color: var(--text-sub); font-weight: 500; transition: all 0.2s; }
-    
-    /* 複数選択ピルボタン一覧 */
-    .category-pills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 10px;
-      max-height: 110px;
-      overflow-y: auto;
-      padding: 2px 1px;
-    }
-    .cat-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3.5px 9px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #F9FAFB;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      user-select: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    
-    /* 各カテゴリー固有カラーバッジ */
-    .cat-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6.5px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-      border: 1px solid transparent;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
 
-    /* 14カテゴリーカラー定義 */
+    .category-pills-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; max-height: 110px; overflow-y: auto; padding: 2px 1px; }
+    .cat-pill { font-size: 11px; font-weight: 600; padding: 3.5px 9px; border-radius: 12px; border: 1px solid var(--border); background: #F9FAFB; color: var(--text-sub); cursor: pointer; transition: all 0.15s ease; user-select: none; display: inline-flex; align-items: center; gap: 3px; }
+    .cat-badge { font-size: 10px; font-weight: 700; padding: 2px 6.5px; border-radius: 6px; display: inline-flex; align-items: center; flex-shrink: 0; border: 1px solid transparent; line-height: 1.25; white-space: nowrap; }
+
     .c-動画編集 { background: #F3E8FF; color: #7E22CE; border-color: #E9D5FF; }
     .c-部品検品 { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
     .c-ウエス   { background: #F5F5F4; color: #57534E; border-color: #E7E5E4; }
@@ -254,7 +190,6 @@
     .c-メモ     { background: #EDE9FE; color: #6D28D9; border-color: #DDD6FE; }
     .c-その他   { background: #F3F4F6; color: #4B5563; border-color: #E5E7EB; }
 
-    /* ピルボタンのActive状態 */
     .cat-pill.active { font-weight: 700; border-color: currentColor; }
     .cat-pill.active.c-動画編集 { background: #7E22CE; color: #FFF; border-color: #7E22CE; }
     .cat-pill.active.c-部品検品 { background: #B45309; color: #FFF; border-color: #B45309; }
@@ -276,34 +211,11 @@
     .note-title-input:focus { border-color: var(--primary); background: #FFF; }
     .daily-textarea { width: 100%; min-height: 180px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #FAFAFA; font-size: 14px; line-height: 1.65; outline: none; resize: vertical; font-family: inherit; }
     .daily-textarea:focus { border-color: var(--primary); background: #FFF; }
-    
-    /* 検索バー（モノクロ線画SVG） */
+
     .notes-filter-box { background: var(--card-bg); border-radius: var(--radius); padding: 10px 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 8px; }
-    
-    .search-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      width: 15px;
-      height: 15px;
-      stroke: var(--text-sub);
-      pointer-events: none;
-    }
-    .notes-search-input {
-      width: 100%;
-      padding: 8px 10px 8px 32px;
-      font-size: 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #F9FAFB;
-      outline: none;
-      font-family: inherit;
-    }
+    .search-input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .search-icon { position: absolute; left: 10px; width: 15px; height: 15px; stroke: var(--text-sub); pointer-events: none; }
+    .notes-search-input { width: 100%; padding: 8px 10px 8px 32px; font-size: 13px; border-radius: 8px; border: 1px solid var(--border); background: #F9FAFB; outline: none; font-family: inherit; }
     .notes-search-input:focus { border-color: var(--primary); background: #FFF; }
 
     .notes-filter-chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
@@ -313,67 +225,20 @@
 
     .past-notes-header-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 4px 2px 4px; }
     .past-notes-title { font-size: 12.5px; font-weight: 700; color: var(--text-sub); }
-    
     .past-note-card { background: var(--card-bg); border-radius: var(--radius); padding: 11px 13px; margin-bottom: 7px; box-shadow: 0 1px 6px rgba(0,0,0,0.02); transition: box-shadow 0.2s; }
     .past-note-header { display: flex; justify-content: space-between; align-items: flex-start; cursor: pointer; gap: 8px; }
-    
-    /* ★ カテゴリーを1段で収めるレイアウト */
-    .past-note-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
+    .past-note-meta { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow: hidden; }
     .past-note-date { font-size: 12.5px; font-weight: 700; color: var(--text-main); margin-right: 2px; flex-shrink: 0; }
-    
-    /* 閉じている時は1段（最大2個＋残り件数バッジ） */
-    .cats-closed {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
-    /* 開いた時（.is-open）は全件を複数行で展開 */
-    .cats-opened {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
+
+    .cats-closed { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+    .cats-opened { display: none; align-items: center; gap: 4px; flex-wrap: wrap; }
     .past-note-card.is-open .cats-closed { display: none; }
     .past-note-card.is-open .cats-opened { display: flex; }
+    .cat-more-badge { background: #F3F4F6; color: var(--text-sub); border: 1px solid var(--border); font-weight: 700; padding: 1.5px 5.5px; border-radius: 6px; font-size: 9.5px; flex-shrink: 0; line-height: 1.2; }
 
-    .cat-more-badge {
-      background: #F3F4F6;
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      padding: 1.5px 5.5px;
-      border-radius: 6px;
-      font-size: 9.5px;
-      flex-shrink: 0;
-      line-height: 1.2;
-    }
-
-    .past-note-title-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.4;
-    }
-    .past-note-card.is-open .past-note-title-text {
-      white-space: normal;
-      word-break: break-word;
-    }
-    
+    .past-note-title-text { font-size: 13px; font-weight: 600; color: var(--text-main); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+    .past-note-card.is-open .past-note-title-text { white-space: normal; word-break: break-word; }
     .past-note-body { margin-top: 8px; font-size: 13px; line-height: 1.55; color: #374151; white-space: pre-wrap; word-break: break-word; border-top: 1px dashed var(--border); padding-top: 6px; }
-
     .load-more-btn { width: 100%; padding: 10px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; font-weight: 600; color: var(--primary); cursor: pointer; margin-top: 4px; text-align: center; }
 
     /* カレンダー画面 */
@@ -382,73 +247,24 @@
     .cal-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .cal-nav-btn { background: none; border: 1px solid var(--border); border-radius: 8px; width: 30px; height: 30px; font-size: 14px; cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center; }
     .cal-today-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
     .cal-day-label { font-size: 11px; font-weight: 700; color: var(--text-sub); padding: 4px 0; }
     .cal-day-label.sun { color: #DC2626; }
     .cal-day-label.sat { color: #2563EB; }
 
-    .cal-cell {
-      position: relative;
-      height: 44px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s;
-    }
+    .cal-cell { position: relative; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
     .cal-cell.other-month { opacity: 0.25; }
-    
     .cal-cell.is-sat { color: #2563EB; }
-    .cal-cell.is-sun,
-    .cal-cell.is-holiday { color: #DC2626; }
+    .cal-cell.is-sun, .cal-cell.is-holiday { color: #DC2626; }
+    .cal-cell.has-event { background-color: #FFF7ED; border-color: #FDBA74; }
+    .cal-cell.is-today { border: 1.5px solid var(--primary) !important; }
+    .cal-cell.is-selected { background: var(--primary) !important; color: #FFF !important; border-color: var(--primary) !important; }
 
-    .cal-cell.has-event {
-      background-color: #FFF7ED;
-      border-color: #FDBA74;
-    }
-
-    .cal-cell.is-today {
-      border: 1.5px solid var(--primary) !important;
-    }
-
-    .cal-cell.is-selected {
-      background: var(--primary) !important;
-      color: #FFF !important;
-      border-color: var(--primary) !important;
-    }
-
-    .event-indicator {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      margin-top: 1px;
-    }
-    .event-bar {
-      width: 14px;
-      height: 3px;
-      border-radius: 2px;
-      background: #EA580C;
-      flex-shrink: 0;
-    }
-    .event-count-badge {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #EA580C;
-      line-height: 1;
-    }
-    .cal-cell.is-selected .event-bar {
-      background: #FFFFFF !important;
-    }
-    .cal-cell.is-selected .event-count-badge {
-      color: #FFFFFF !important;
-    }
+    .event-indicator { display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 1px; }
+    .event-bar { width: 14px; height: 3px; border-radius: 2px; background: #EA580C; flex-shrink: 0; }
+    .event-count-badge { font-size: 9.5px; font-weight: 700; color: #EA580C; line-height: 1; }
+    .cal-cell.is-selected .event-bar { background: #FFFFFF !important; }
+    .cal-cell.is-selected .event-count-badge { color: #FFFFFF !important; }
 
     .events-header { display: flex; justify-content: space-between; align-items: center; margin: 12px 4px 8px 4px; }
     .events-title { font-size: 13px; font-weight: 700; color: var(--text-sub); }
@@ -456,30 +272,79 @@
     .event-time-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); min-width: 82px; }
     .event-main { flex: 1; min-width: 0; }
     .event-title { font-size: 14px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .event-memo { font-size: 11.5px; color: var(--text-sub); margin-top: 3px; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .event-memo svg { width: 12px; height: 12px; stroke: var(--text-sub); flex-shrink: 0; }
+    .event-memo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .event-memo {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 3px;
-      display: flex;
+    /* ==========================================
+       利用者作業シート（個別支援記録UI）
+    ========================================== */
+    .worklog-container { display: flex; flex-direction: column; gap: 10px; }
+    .member-selector-card { background: var(--card-bg); border-radius: var(--radius); padding: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .member-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .member-header-title { font-size: 12px; font-weight: 700; color: var(--text-sub); display: flex; align-items: center; gap: 5px; }
+    .member-header-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-text-btn { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-light); border: none; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+    .icon-text-btn.secondary { color: var(--text-sub); background: #F2F4F7; }
+    .icon-text-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    .member-pills-scroll { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px 0; scrollbar-width: none; }
+    .member-pills-scroll::-webkit-scrollbar { display: none; }
+    .member-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #F9FAFB;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .event-memo svg {
-      width: 12px;
-      height: 12px;
-      stroke: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s ease;
       flex-shrink: 0;
     }
-    .event-memo span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    
+    .member-pill.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); box-shadow: 0 2px 8px rgba(62,99,221,0.22); }
+    .member-dot { width: 7px; height: 7px; border-radius: 50%; background: #D0D5DD; flex-shrink: 0; }
+    .member-pill.has-record .member-dot { background: #22C55E; }
+    .member-pill.active .member-dot { background: rgba(255,255,255,0.45); }
+    .member-pill.active.has-record .member-dot { background: #86EFAC; }
+
+    .worklog-editor-card { background: var(--card-bg); border-radius: var(--radius); padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .worklog-date-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #F0F2F5; gap: 6px; }
+    .date-nav-group { display: flex; align-items: center; gap: 5px; }
+    .date-nav-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: #FFF; color: var(--text-main); font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .date-picker-badge { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; background: #F4F6F9; font-size: 12.5px; font-weight: 700; color: var(--text-main); cursor: pointer; }
+    .date-picker-badge svg { width: 13px; height: 13px; stroke: var(--primary); fill: none; stroke-width: 2.2; }
+    .hidden-date-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+    .worklog-member-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .worklog-active-name { font-size: 15px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+    .worklog-active-name svg { width: 16px; height: 16px; stroke: var(--primary); fill: none; stroke-width: 2.2; }
+    .copy-prev-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #3730A3; background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+    .copy-prev-btn:active { transform: scale(0.97); }
+    .copy-prev-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    .worklog-field { margin-bottom: 10px; }
+    .worklog-field:last-child { margin-bottom: 0; }
+    .worklog-field-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .worklog-field-label svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .worklog-textarea { width: 100%; min-height: 68px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: #FAFAFA; font-size: 13.5px; line-height: 1.55; outline: none; resize: vertical; font-family: inherit; }
+    .worklog-textarea:focus { border-color: var(--primary); background: #FFF; }
+
+    .past-worklog-section-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .past-worklog-block-title { font-size: 11px; font-weight: 700; color: var(--text-sub); margin-bottom: 2px; }
+    .past-worklog-block-text { font-size: 13px; line-height: 1.55; color: #374151; white-space: pre-wrap; word-break: break-word; }
+
+    .member-manage-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #F0F2F5; }
+    .member-manage-row:last-child { border-bottom: none; }
+    .member-manage-name { flex: 1; padding: 7px 10px; font-size: 13.5px; border-radius: 8px; border: 1px solid var(--border); background: #F9FAFB; font-family: inherit; }
+    .member-toggle-btn { font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 8px; border: none; cursor: pointer; }
+    .member-toggle-btn.visible { background: #DCFCE7; color: #15803D; }
+    .member-toggle-btn.is-hidden { background: #F3F4F6; color: var(--text-sub); }
+
     .hidden { display: none !important; }
     .loading-wrap { text-align: center; padding: 30px 0; color: var(--text-sub); font-size: 13px; }
   </style>
@@ -500,6 +365,7 @@
         <button class="tab-btn active" id="tabTasks" onclick="switchTab('tasks')">タスク</button>
         <button class="tab-btn" id="tabNotes" onclick="switchTab('notes')">デイリーメモ</button>
         <button class="tab-btn" id="tabCalendar" onclick="switchTab('calendar')">カレンダー</button>
+        <button class="tab-btn wide-tab" id="tabWorkLogs" onclick="switchTab('worklogs')">利用者作業シート</button>
       </div>
     </div>
 
@@ -520,7 +386,6 @@
     <!-- デイリーメモ画面 -->
     <div id="notesView" style="display: none;">
       <div class="daily-note-container">
-        <!-- 今日のメモ入力カード -->
         <div class="today-note-card">
           <div class="today-note-header">
             <div class="today-note-title">
@@ -530,14 +395,12 @@
             <span class="note-status" id="noteStatusLabel"></span>
           </div>
 
-          <!-- カテゴリー複数選択ピルボタン -->
           <div class="category-pills-wrap" id="todayCategoryPills"></div>
 
           <input type="text" id="todayNoteTitleInput" class="note-title-input" placeholder="タイトル（任意）">
           <textarea id="todayNoteInput" class="daily-textarea" placeholder="今日思いついたことや日記、メモを入力..."></textarea>
         </div>
 
-        <!-- 過去メモの絞り込み・検索バー（モノクロ線画アイコン） -->
         <div class="notes-filter-box">
           <div class="search-input-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -585,6 +448,110 @@
         <span class="events-title" id="selectedDateTitle">今日の予定</span>
       </div>
       <div id="selectedEventsList"></div>
+    </div>
+
+    <!-- 利用者作業シート画面 -->
+    <div id="workLogsView" style="display: none;">
+      <div class="worklog-container">
+        <!-- メンバー選択カード -->
+        <div class="member-selector-card">
+          <div class="member-header-row">
+            <div class="member-header-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              利用者選択（緑点：入力済）
+            </div>
+            <div class="member-header-actions">
+              <button type="button" class="icon-text-btn secondary" onclick="openManageMembersModal()" title="利用者管理">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                管理
+              </button>
+              <button type="button" class="icon-text-btn" onclick="openAddMemberModal()">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                追加
+              </button>
+            </div>
+          </div>
+          <div class="member-pills-scroll" id="memberPillsWrap"></div>
+        </div>
+
+        <!-- 1日ごとの作業記録入力カード -->
+        <div class="worklog-editor-card">
+          <div class="worklog-date-bar">
+            <div class="date-nav-group">
+              <button type="button" class="date-nav-btn" onclick="shiftWorkDate(-1)">◀</button>
+              <div class="date-picker-badge">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span id="workDateLabel"></span>
+                <input type="date" id="workDateInput" class="hidden-date-input">
+              </div>
+              <button type="button" class="date-nav-btn" onclick="shiftWorkDate(1)">▶</button>
+              <button type="button" class="cal-today-btn" onclick="goWorkDateToday()">今日</button>
+            </div>
+            <span class="note-status" id="workLogStatusLabel"></span>
+          </div>
+
+          <div class="worklog-member-bar">
+            <div class="worklog-active-name">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span id="workActiveMemberName">--</span>
+            </div>
+            <button type="button" class="copy-prev-btn" onclick="copyPreviousGoalAndIssue()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              前回の目標・課題をコピー
+            </button>
+          </div>
+
+          <div class="worklog-field">
+            <label class="worklog-field-label">
+              <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              今日のやること
+            </label>
+            <textarea id="workTodoInput" class="worklog-textarea" placeholder="本日の作業内容や予定を入力..."></textarea>
+          </div>
+
+          <div class="worklog-field">
+            <label class="worklog-field-label">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+              目標
+            </label>
+            <textarea id="workGoalInput" class="worklog-textarea" placeholder="本日の目標や意識することを入力..."></textarea>
+          </div>
+
+          <div class="worklog-field">
+            <label class="worklog-field-label">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              課題
+            </label>
+            <textarea id="workIssueInput" class="worklog-textarea" placeholder="課題や配慮事項、支援のポイントなどを入力..."></textarea>
+          </div>
+
+          <div class="worklog-field">
+            <label class="worklog-field-label">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              今日やったこと
+            </label>
+            <textarea id="workDoneInput" class="worklog-textarea" placeholder="実際に行った作業や振り返りを入力..."></textarea>
+          </div>
+        </div>
+
+        <!-- 選択中メンバーの過去記録検索・一覧 -->
+        <div class="notes-filter-box">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="workLogsSearchInput" class="notes-search-input" placeholder="選択中の利用者の過去記録を検索...">
+          </div>
+        </div>
+
+        <div class="past-notes-header-row">
+          <div class="past-notes-title" id="pastWorkLogsTitle">過去の記録</div>
+          <span id="pastWorkLogsCount" style="font-size: 11.5px; color: var(--text-sub);"></span>
+        </div>
+        <div id="pastWorkLogsList"></div>
+        <button id="btnLoadMoreWorkLogs" class="load-more-btn" style="display: none;" onclick="loadMorePastWorkLogs()">過去の記録をもっと見る</button>
+      </div>
     </div>
   </div>
 
@@ -777,11 +744,42 @@
     </div>
   </div>
 
+  <!-- メンバー追加モーダル -->
+  <div class="modal-overlay" id="memberModal">
+    <div class="modal-sheet">
+      <div class="sheet-title">新しい利用者を追加</div>
+      <div class="form-group">
+        <label class="form-label">お名前</label>
+        <input type="text" id="newMemberNameInput" class="input-text" placeholder="例: 佐藤さん" autocomplete="off">
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-cancel" id="btnMemberCancel">閉じる</button>
+        <button class="btn btn-submit" id="btnMemberSave">追加</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- メンバー管理モーダル -->
+  <div class="modal-overlay" id="memberManageModal">
+    <div class="modal-sheet">
+      <div class="sheet-title">利用者の管理</div>
+      <div style="font-size: 11.5px; color: var(--text-sub); margin-bottom: 10px;">
+        ※「非表示」にしても過去の作業記録は削除されず残ります。
+      </div>
+      <div id="memberManageList"></div>
+      <div class="sheet-actions">
+        <button class="btn btn-submit" id="btnMemberManageClose">完了</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzQcM-lRySGUYsmMucwlgFSahz_-4tkoEvZ2SMncyJa7FgJQlG7L7AoKSKoM1gJSSCI/exec";
     const CACHE_TASKS_KEY = 'todo_tasks_cache_v2';
     const CACHE_NOTES_KEY = 'todo_notes_cache_v2';
     const CACHE_EVENTS_KEY = 'todo_events_cache_v2';
+    const CACHE_MEMBERS_KEY = 'todo_members_cache_v1';
+    const CACHE_WORKLOGS_KEY = 'todo_worklogs_cache_v1';
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
@@ -793,13 +791,35 @@
       '議事録', '予定', 'メモ', 'その他'
     ];
 
+    const DEFAULT_MEMBERS = [
+      { id: 'member_1', name: '拓己さん', order: 1, hidden: false },
+      { id: 'member_2', name: '新川さん', order: 2, hidden: false },
+      { id: 'member_3', name: '浅田さん', order: 3, hidden: false },
+      { id: 'member_4', name: '串山さん', order: 4, hidden: false },
+      { id: 'member_5', name: '箕浦さん', order: 5, hidden: false },
+      { id: 'member_6', name: '岡本さん', order: 6, hidden: false },
+      { id: 'member_7', name: '大野さん', order: 7, hidden: false }
+    ];
+
     let tasks = [];
     let dailyNotes = [];
     let events = [];
+    let members = [...DEFAULT_MEMBERS];
+    let workLogs = [];
+
+    let hasMoreNotesOnServer = false;
+    let allNotesLoaded = false;
+    let hasMoreEventsOnServer = false;
+    let allEventsLoaded = false;
+    let hasMoreWorkLogsOnServer = false;
+    let allWorkLogsLoaded = false;
+
     let showCompleted = false;
     let currentTab = 'tasks';
     let sortableInstance = null;
     let noteSaveTimeout = null;
+    let workLogSaveTimeout = null;
+    let pendingWorkLogState = null;
     let expandedTaskIds = new Set();
 
     let currentCalDate = new Date();
@@ -815,6 +835,11 @@
     let pastNotesSearchTerm = '';
     let pastNotesDisplayLimit = 7;
 
+    let selectedMemberId = 'member_1';
+    let selectedWorkDateStr = '';
+    let workLogsSearchTerm = '';
+    let pastWorkLogsDisplayLimit = 7;
+
     function getLocalDateString(d = new Date()) {
       const year = d.getFullYear();
       const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -825,6 +850,7 @@
     const todayObj = new Date();
     const todayStr = getLocalDateString(todayObj);
     selectedCalDateStr = todayStr;
+    selectedWorkDateStr = todayStr;
 
     window.onload = function() {
       initFilterChipsUI();
@@ -832,8 +858,10 @@
       loadAllData();
       initSortable();
       initAutoSaveNote();
+      initWorkLogHandlers();
       initKeyboardSubmit();
       renderCalendar();
+      renderWorkLogsView();
     };
 
     window.addEventListener('touchmove', function(e) {
@@ -847,6 +875,8 @@
         localStorage.setItem(CACHE_TASKS_KEY, JSON.stringify(tasks));
         localStorage.setItem(CACHE_NOTES_KEY, JSON.stringify(dailyNotes));
         localStorage.setItem(CACHE_EVENTS_KEY, JSON.stringify(events));
+        localStorage.setItem(CACHE_MEMBERS_KEY, JSON.stringify(members));
+        localStorage.setItem(CACHE_WORKLOGS_KEY, JSON.stringify(workLogs));
       } catch (e) {}
     }
 
@@ -855,6 +885,8 @@
         const ct = localStorage.getItem(CACHE_TASKS_KEY);
         const cn = localStorage.getItem(CACHE_NOTES_KEY);
         const ce = localStorage.getItem(CACHE_EVENTS_KEY);
+        const cm = localStorage.getItem(CACHE_MEMBERS_KEY);
+        const cw = localStorage.getItem(CACHE_WORKLOGS_KEY);
         if (ct) {
           tasks = JSON.parse(ct);
           enforceRoutineOrder();
@@ -869,6 +901,17 @@
           events = JSON.parse(ce);
           renderCalendar();
         }
+        if (cm) {
+          const parsedM = JSON.parse(cm);
+          if (Array.isArray(parsedM) && parsedM.length > 0) {
+            members = parsedM;
+          }
+        }
+        if (cw) {
+          workLogs = JSON.parse(cw);
+        }
+        ensureValidSelectedMember();
+        renderWorkLogsView();
       } catch (e) {
         console.warn('キャッシュ復元エラー:', e);
       }
@@ -889,11 +932,24 @@
             tasks = res.tasks || [];
             dailyNotes = res.dailyNotes || [];
             events = res.events || [];
+            hasMoreNotesOnServer = Boolean(res.hasMoreNotes);
+            hasMoreEventsOnServer = Boolean(res.hasMoreEvents);
+            hasMoreWorkLogsOnServer = Boolean(res.hasMoreWorkLogs);
+
+            if (Array.isArray(res.members) && res.members.length > 0) {
+              members = res.members;
+            }
+            if (Array.isArray(res.workLogs)) {
+              workLogs = res.workLogs;
+            }
+
+            ensureValidSelectedMember();
             enforceRoutineOrder();
             saveLocalCache();
             renderTasks();
             renderDailyNotes();
             renderCalendar();
+            renderWorkLogsView();
           } else if (tasks.length === 0) {
             document.getElementById('loading').innerText = 'データの読み込みに失敗しました';
             document.getElementById('loading').style.display = 'block';
@@ -1014,17 +1070,22 @@
     document.getElementById('taskDateInput').value = todayStr;
 
     function switchTab(tab) {
+      if (currentTab === 'worklogs' && tab !== 'worklogs') {
+        flushPendingWorkLog();
+      }
       currentTab = tab;
       document.getElementById('tabTasks').classList.toggle('active', tab === 'tasks');
       document.getElementById('tabNotes').classList.toggle('active', tab === 'notes');
       document.getElementById('tabCalendar').classList.toggle('active', tab === 'calendar');
+      document.getElementById('tabWorkLogs').classList.toggle('active', tab === 'worklogs');
 
       document.getElementById('tasksView').style.display = (tab === 'tasks') ? 'block' : 'none';
       document.getElementById('notesView').style.display = (tab === 'notes') ? 'block' : 'none';
       document.getElementById('calendarView').style.display = (tab === 'calendar') ? 'block' : 'none';
+      document.getElementById('workLogsView').style.display = (tab === 'worklogs') ? 'block' : 'none';
 
       const fab = document.getElementById('fabAdd');
-      if (tab === 'notes') {
+      if (tab === 'notes' || tab === 'worklogs') {
         fab.style.display = 'none';
       } else {
         fab.style.display = 'flex';
@@ -1032,6 +1093,8 @@
 
       if (tab === 'calendar') {
         renderCalendar();
+      } else if (tab === 'worklogs') {
+        renderWorkLogsView();
       }
     }
 
@@ -1074,36 +1137,36 @@
       const card = document.createElement('div');
       card.className = `task-card ${task.completed ? 'is-done' : ''} ${isExpanded ? 'is-expanded' : ''}`;
       card.setAttribute('data-id', task.id);
-      
+
       let p = String(task.priority || '3').trim();
       let pClass = `p-${p}`;
 
-      let subBadgeHtml = subtasks.length > 0 
+      let subBadgeHtml = subtasks.length > 0
         ? `<span class="subtask-badge">
              <svg class="meta-badge-icon" viewBox="0 0 24 24"><polyline points="15 10 20 15 15 20"></polyline><path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg>
              ${subDoneCount}/${subtasks.length}
-           </span>` 
+           </span>`
         : '';
 
-      let repeatBadgeHtml = task.repeat 
+      let repeatBadgeHtml = task.repeat
         ? `<span class="repeat-badge">
              <svg class="meta-badge-icon" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
              ${escapeHtml(task.repeat)}
-           </span>` 
+           </span>`
         : '';
 
-      let timeBadgeHtml = task.time 
+      let timeBadgeHtml = task.time
         ? `<span class="time-badge">
              <svg class="meta-badge-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
              ${escapeHtml(task.time)}
-           </span>` 
+           </span>`
         : '';
 
-      let memoPreviewHtml = task.memo 
+      let memoPreviewHtml = task.memo
         ? `<div class="task-memo-preview">
              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
              <span>${escapeHtml(task.memo)}</span>
-           </div>` 
+           </div>`
         : '';
 
       const displayDateHtml = formatDisplayDate(task.date);
@@ -1164,7 +1227,7 @@
       const target = tasks.find(t => t.id === id);
       if (!target) return;
       target.completed = !target.completed;
-      
+
       if (!target.parentId && target.completed) {
         expandedTaskIds.delete(target.id);
       }
@@ -1219,6 +1282,12 @@
         if (e.key === 'Enter' && !e.isComposing) {
           e.preventDefault();
           document.getElementById('btnEditNoteSave').click();
+        }
+      });
+      document.getElementById('newMemberNameInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          document.getElementById('btnMemberSave').click();
         }
       });
     }
@@ -1312,7 +1381,7 @@
       const id = taskIdInput.value;
       const parentId = parentIdInput.value;
       const date = dateInput.value;
-      
+
       const h = hourSelect.value;
       const m = minuteSelect.value;
       const time = h ? `${h}:${m || '00'}` : '';
@@ -1369,29 +1438,36 @@
             body: JSON.stringify({ action: 'addTask', data: newTask })
           }).catch(err => console.error('保存エラー:', err));
         } else {
+          // 指定した優先度グループの「1番上」へ挿入（固定ルーティン配置は enforceRoutineOrder で維持）
           const pVal = parseInt(priority, 10);
-          let insertIndex = -1;
+          let firstSameIdx = -1;
+          let firstLowerIdx = -1;
+          let lastUncompletedIdx = -1;
 
           for (let i = 0; i < tasks.length; i++) {
             if (!tasks[i].parentId && !tasks[i].completed) {
+              lastUncompletedIdx = i;
               const curP = parseInt(tasks[i].priority || '3', 10);
-              if (curP <= pVal) {
-                insertIndex = i + 1;
+              if (curP === pVal && firstSameIdx === -1) {
+                firstSameIdx = i;
+              } else if (curP > pVal && firstLowerIdx === -1) {
+                firstLowerIdx = i;
               }
             }
           }
 
-          if (insertIndex >= 0) {
-            tasks.splice(insertIndex, 0, newTask);
+          let insertIndex = 0;
+          if (firstSameIdx >= 0) {
+            insertIndex = firstSameIdx;
+          } else if (firstLowerIdx >= 0) {
+            insertIndex = firstLowerIdx;
+          } else if (lastUncompletedIdx >= 0) {
+            insertIndex = lastUncompletedIdx + 1;
           } else {
-            const firstUncompleted = tasks.findIndex(t => !t.parentId && !t.completed);
-            if (firstUncompleted >= 0) {
-              tasks.splice(firstUncompleted, 0, newTask);
-            } else {
-              tasks.push(newTask);
-            }
+            insertIndex = tasks.length;
           }
 
+          tasks.splice(insertIndex, 0, newTask);
           enforceRoutineOrder();
           saveLocalCache();
           renderTasks();
@@ -1560,7 +1636,11 @@
       searchInput.addEventListener('input', function() {
         pastNotesSearchTerm = this.value.trim().toLowerCase();
         pastNotesDisplayLimit = 7;
-        renderPastNotesList();
+        if (!allNotesLoaded && hasMoreNotesOnServer && pastNotesSearchTerm.length >= 2) {
+          loadAllNotesFromServer();
+        } else {
+          renderPastNotesList();
+        }
       });
     }
 
@@ -1612,28 +1692,47 @@
       renderPastNotesList();
     }
 
+    function loadAllNotesFromServer() {
+      if (allNotesLoaded) return Promise.resolve();
+      const btn = document.getElementById('btnLoadMoreNotes');
+      if (btn) btn.innerText = '過去の全データを読み込み中...';
+      return fetch(`${GAS_API_URL}?action=getAllDailyNotes`)
+        .then(res => res.json())
+        .then(res => {
+          if (res.status === 'success' && Array.isArray(res.data)) {
+            dailyNotes = res.data;
+            allNotesLoaded = true;
+            hasMoreNotesOnServer = false;
+            saveLocalCache();
+            renderPastNotesList();
+          }
+        })
+        .catch(err => console.error('全メモ読み込みエラー:', err));
+    }
+
     function loadMorePastNotes() {
-      pastNotesDisplayLimit += 15;
-      renderPastNotesList();
+      const currentlyFilteredCount = getFilteredPastNotes().length;
+      if (pastNotesDisplayLimit >= currentlyFilteredCount && hasMoreNotesOnServer && !allNotesLoaded) {
+        pastNotesDisplayLimit += 15;
+        loadAllNotesFromServer();
+      } else {
+        pastNotesDisplayLimit += 15;
+        renderPastNotesList();
+      }
     }
 
     function renderDailyNotes() {
       const todayNote = dailyNotes.find(n => n.date === todayStr);
       document.getElementById('todayNoteInput').value = todayNote ? (todayNote.content || '') : '';
       document.getElementById('todayNoteTitleInput').value = todayNote ? (todayNote.title || '') : '';
-      
+
       todayCategories = todayNote ? parseCategories(todayNote.category) : [];
       renderCategoryPills('todayCategoryPills', todayCategories, 'toggleTodayCategory');
 
       renderPastNotesList();
     }
 
-    function renderPastNotesList() {
-      const pastListContainer = document.getElementById('pastNotesList');
-      const countLabel = document.getElementById('pastNotesCount');
-      const btnLoadMore = document.getElementById('btnLoadMoreNotes');
-      pastListContainer.innerHTML = '';
-
+    function getFilteredPastNotes() {
       let filtered = dailyNotes.filter(n => n.date !== todayStr && ((n.content && n.content.trim() !== '') || (n.title && n.title.trim() !== '')));
 
       if (pastNotesFilter !== 'all') {
@@ -1653,11 +1752,26 @@
       }
 
       filtered.sort((a, b) => b.date.localeCompare(a.date));
-      countLabel.innerText = `${filtered.length}件`;
+      return filtered;
+    }
+
+    function renderPastNotesList() {
+      const pastListContainer = document.getElementById('pastNotesList');
+      const countLabel = document.getElementById('pastNotesCount');
+      const btnLoadMore = document.getElementById('btnLoadMoreNotes');
+      pastListContainer.innerHTML = '';
+
+      const filtered = getFilteredPastNotes();
+      countLabel.innerText = `${filtered.length}件${hasMoreNotesOnServer && !allNotesLoaded ? '+' : ''}`;
 
       if (filtered.length === 0) {
         pastListContainer.innerHTML = '<div style="color:var(--text-sub); font-size:13px; text-align:center; padding:16px;">該当するメモはありません</div>';
-        btnLoadMore.style.display = 'none';
+        if (hasMoreNotesOnServer && !allNotesLoaded) {
+          btnLoadMore.style.display = 'block';
+          btnLoadMore.innerText = 'アーカイブ（前年以前）のメモも読み込む';
+        } else {
+          btnLoadMore.style.display = 'none';
+        }
         return;
       }
 
@@ -1670,13 +1784,11 @@
         const noteCats = parseCategories(note.category);
         let badgesHtml = '';
         if (noteCats.length > 0) {
-          // 閉じた時用：最大2個＋残り件数
           const closedVisible = noteCats.slice(0, 2);
           const remainingCount = noteCats.length - 2;
           const closedBadges = closedVisible.map(cat => `<span class="cat-badge ${getCategoryBadgeClass(cat)}">${escapeHtml(cat)}</span>`).join('');
           const moreBadge = remainingCount > 0 ? `<span class="cat-more-badge">+${remainingCount}</span>` : '';
 
-          // 開いた時用：全件
           const openedBadges = noteCats.map(cat => `<span class="cat-badge ${getCategoryBadgeClass(cat)}">${escapeHtml(cat)}</span>`).join('');
 
           badgesHtml = `
@@ -1685,8 +1797,8 @@
           `;
         }
 
-        const titleTextHtml = note.title 
-          ? `<div class="past-note-title-text">${escapeHtml(note.title)}</div>` 
+        const titleTextHtml = note.title
+          ? `<div class="past-note-title-text">${escapeHtml(note.title)}</div>`
           : '';
 
         item.innerHTML = `
@@ -1713,6 +1825,9 @@
       if (filtered.length > pastNotesDisplayLimit) {
         btnLoadMore.style.display = 'block';
         btnLoadMore.innerText = `過去のメモをもっと見る (残り ${filtered.length - pastNotesDisplayLimit} 件)`;
+      } else if (hasMoreNotesOnServer && !allNotesLoaded) {
+        btnLoadMore.style.display = 'block';
+        btnLoadMore.innerText = 'さらに過去のメモ（アーカイブ）を読み込む';
       } else {
         btnLoadMore.style.display = 'none';
       }
@@ -1723,7 +1838,7 @@
       const headerEl = card.querySelector('.past-note-header');
       const bodyEl = headerEl.nextElementSibling;
       const iconEl = headerEl.querySelector('.toggle-icon');
-      
+
       const isOpen = card.classList.toggle('is-open');
       bodyEl.classList.toggle('hidden', !isOpen);
       iconEl.innerText = isOpen ? '閉じる ▲' : '開く ▼';
@@ -1748,7 +1863,7 @@
       editNoteDateInput.value = dateStr;
       editNoteTitleInput.value = targetNote.title || '';
       editNoteContentInput.value = targetNote.content || '';
-      
+
       editModalCategories = parseCategories(targetNote.category);
       renderCategoryPills('modalCategoryPills', editModalCategories, 'toggleModalCategory');
 
@@ -1785,6 +1900,506 @@
     };
 
     // ==========================================
+    // 利用者作業シート（メンバー＆1日ごとの記録）
+    // ==========================================
+
+    function ensureValidSelectedMember() {
+      const activeMembers = members.filter(m => !m.hidden);
+      if (activeMembers.length === 0) return;
+      if (!activeMembers.some(m => m.id === selectedMemberId)) {
+        selectedMemberId = activeMembers[0].id;
+      }
+    }
+
+    function getMemberById(id) {
+      return members.find(m => m.id === id) || null;
+    }
+
+    function hasWorkLogContent(log) {
+      if (!log) return false;
+      return (log.todo && log.todo.trim() !== '') ||
+             (log.goal && log.goal.trim() !== '') ||
+             (log.issue && log.issue.trim() !== '') ||
+             (log.done && log.done.trim() !== '');
+    }
+
+    function formatWorkDateLabel(dateStr) {
+      if (!dateStr) return '';
+      if (dateStr === todayStr) return `${dateStr} (今日)`;
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const wd = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
+      return `${dateStr} (${wd})`;
+    }
+
+    function initWorkLogHandlers() {
+      const todoEl = document.getElementById('workTodoInput');
+      const goalEl = document.getElementById('workGoalInput');
+      const issueEl = document.getElementById('workIssueInput');
+      const doneEl = document.getElementById('workDoneInput');
+      const dateInputEl = document.getElementById('workDateInput');
+      const searchEl = document.getElementById('workLogsSearchInput');
+      const statusEl = document.getElementById('workLogStatusLabel');
+
+      const onFieldInput = () => {
+        statusEl.innerText = '入力中...';
+        pendingWorkLogState = {
+          date: selectedWorkDateStr,
+          memberId: selectedMemberId,
+          memberName: (getMemberById(selectedMemberId) || {}).name || '',
+          todo: todoEl.value,
+          goal: goalEl.value,
+          issue: issueEl.value,
+          done: doneEl.value
+        };
+        clearTimeout(workLogSaveTimeout);
+        workLogSaveTimeout = setTimeout(() => {
+          flushPendingWorkLog();
+        }, 800);
+      };
+
+      const onFieldBlur = () => {
+        if (workLogSaveTimeout) {
+          flushPendingWorkLog();
+        }
+      };
+
+      [todoEl, goalEl, issueEl, doneEl].forEach(el => {
+        el.addEventListener('input', onFieldInput);
+        el.addEventListener('blur', onFieldBlur);
+      });
+
+      dateInputEl.addEventListener('change', function() {
+        if (!this.value) return;
+        flushPendingWorkLog();
+        selectedWorkDateStr = this.value;
+        renderWorkLogsView();
+      });
+
+      searchEl.addEventListener('input', function() {
+        workLogsSearchTerm = this.value.trim().toLowerCase();
+        pastWorkLogsDisplayLimit = 7;
+        if (!allWorkLogsLoaded && hasMoreWorkLogsOnServer && workLogsSearchTerm.length >= 2) {
+          loadAllWorkLogsFromServer();
+        } else {
+          renderPastWorkLogsList();
+        }
+      });
+    }
+
+    function flushPendingWorkLog() {
+      if (workLogSaveTimeout) {
+        clearTimeout(workLogSaveTimeout);
+        workLogSaveTimeout = null;
+      }
+      if (!pendingWorkLogState) return;
+      const payload = { ...pendingWorkLogState };
+      pendingWorkLogState = null;
+      saveWorkLogData(payload);
+    }
+
+    function saveWorkLogData(payload) {
+      const statusEl = document.getElementById('workLogStatusLabel');
+      const isSameCurrent = (payload.date === selectedWorkDateStr && payload.memberId === selectedMemberId);
+      if (isSameCurrent) statusEl.innerText = '保存中...';
+
+      // ローカル配列＆キャッシュを即時更新
+      const idx = workLogs.findIndex(w => w.date === payload.date && w.memberId === payload.memberId);
+      const isEmpty = !hasWorkLogContent(payload);
+      if (isEmpty) {
+        if (idx >= 0) workLogs.splice(idx, 1);
+      } else if (idx >= 0) {
+        workLogs[idx] = { ...workLogs[idx], ...payload };
+      } else {
+        workLogs.push({ ...payload });
+      }
+      saveLocalCache();
+      renderMemberPills();
+
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'saveWorkLog', data: payload })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if (res.status === 'success' && isSameCurrent) {
+          statusEl.innerText = '✓ 保存済み';
+          setTimeout(() => {
+            if (statusEl.innerText === '✓ 保存済み') {
+              statusEl.innerText = '';
+            }
+          }, 2000);
+        }
+      })
+      .catch(() => {
+        if (isSameCurrent) statusEl.innerText = '保存失敗';
+      });
+    }
+
+    function selectMember(memberId) {
+      if (memberId === selectedMemberId) return;
+      flushPendingWorkLog();
+      selectedMemberId = memberId;
+      pastWorkLogsDisplayLimit = 7;
+      renderWorkLogsView();
+    }
+
+    function shiftWorkDate(days) {
+      flushPendingWorkLog();
+      const parts = selectedWorkDateStr.split('-');
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      d.setDate(d.getDate() + days);
+      selectedWorkDateStr = getLocalDateString(d);
+      renderWorkLogsView();
+    }
+
+    function goWorkDateToday() {
+      if (selectedWorkDateStr === todayStr) return;
+      flushPendingWorkLog();
+      selectedWorkDateStr = todayStr;
+      renderWorkLogsView();
+    }
+
+    function jumpToWorkDate(dateStr) {
+      flushPendingWorkLog();
+      selectedWorkDateStr = dateStr;
+      renderWorkLogsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyPreviousGoalAndIssue() {
+      const statusEl = document.getElementById('workLogStatusLabel');
+      const localPrev = workLogs
+        .filter(w => w.memberId === selectedMemberId && w.date < selectedWorkDateStr && ((w.goal && w.goal.trim() !== '') || (w.issue && w.issue.trim() !== '')))
+        .sort((a, b) => b.date.localeCompare(a.date))[0];
+
+      if (localPrev) {
+        applyCopiedGoalAndIssue(localPrev);
+        return;
+      }
+
+      if (hasMoreWorkLogsOnServer && !allWorkLogsLoaded) {
+        statusEl.innerText = '前回の記録を確認中...';
+        fetch(`${GAS_API_URL}?action=getLatestMemberWorkLog&memberId=${encodeURIComponent(selectedMemberId)}&beforeDate=${encodeURIComponent(selectedWorkDateStr)}`)
+          .then(res => res.json())
+          .then(res => {
+            if (res.status === 'success' && res.data) {
+              applyCopiedGoalAndIssue(res.data);
+            } else {
+              statusEl.innerText = '過去の目標・課題はありません';
+              setTimeout(() => { statusEl.innerText = ''; }, 2000);
+            }
+          })
+          .catch(() => {
+            statusEl.innerText = '取得に失敗しました';
+          });
+      } else {
+        statusEl.innerText = '過去の目標・課題はありません';
+        setTimeout(() => { statusEl.innerText = ''; }, 2000);
+      }
+    }
+
+    function applyCopiedGoalAndIssue(prevLog) {
+      const goalEl = document.getElementById('workGoalInput');
+      const issueEl = document.getElementById('workIssueInput');
+      const statusEl = document.getElementById('workLogStatusLabel');
+
+      if ((goalEl.value.trim() !== '' || issueEl.value.trim() !== '') &&
+          !confirm(`${prevLog.date} の「目標」「課題」で現在入力中の内容を上書きしますか？`)) {
+        return;
+      }
+
+      goalEl.value = prevLog.goal || '';
+      issueEl.value = prevLog.issue || '';
+
+      pendingWorkLogState = {
+        date: selectedWorkDateStr,
+        memberId: selectedMemberId,
+        memberName: (getMemberById(selectedMemberId) || {}).name || '',
+        todo: document.getElementById('workTodoInput').value,
+        goal: goalEl.value,
+        issue: issueEl.value,
+        done: document.getElementById('workDoneInput').value
+      };
+      flushPendingWorkLog();
+      statusEl.innerText = `✓ ${prevLog.date} からコピー`;
+    }
+
+    function renderMemberPills() {
+      const wrap = document.getElementById('memberPillsWrap');
+      if (!wrap) return;
+      const activeMembers = members.filter(m => !m.hidden);
+      wrap.innerHTML = '';
+
+      activeMembers.forEach(m => {
+        const log = workLogs.find(w => w.date === selectedWorkDateStr && w.memberId === m.id);
+        const hasRec = hasWorkLogContent(log);
+        const isActive = (m.id === selectedMemberId);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `member-pill ${isActive ? 'active' : ''} ${hasRec ? 'has-record' : ''}`;
+        btn.onclick = () => selectMember(m.id);
+        btn.innerHTML = `<span class="member-dot"></span><span>${escapeHtml(m.name)}</span>`;
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderWorkLogsView() {
+      ensureValidSelectedMember();
+      renderMemberPills();
+
+      const member = getMemberById(selectedMemberId);
+      document.getElementById('workActiveMemberName').innerText = member ? member.name : '未選択';
+      document.getElementById('workDateLabel').innerText = formatWorkDateLabel(selectedWorkDateStr);
+      document.getElementById('workDateInput').value = selectedWorkDateStr;
+      document.getElementById('workLogStatusLabel').innerText = '';
+
+      const currentLog = workLogs.find(w => w.date === selectedWorkDateStr && w.memberId === selectedMemberId);
+      document.getElementById('workTodoInput').value = currentLog ? (currentLog.todo || '') : '';
+      document.getElementById('workGoalInput').value = currentLog ? (currentLog.goal || '') : '';
+      document.getElementById('workIssueInput').value = currentLog ? (currentLog.issue || '') : '';
+      document.getElementById('workDoneInput').value = currentLog ? (currentLog.done || '') : '';
+
+      renderPastWorkLogsList();
+    }
+
+    function getFilteredPastWorkLogs() {
+      let filtered = workLogs.filter(w =>
+        w.memberId === selectedMemberId &&
+        w.date !== selectedWorkDateStr &&
+        hasWorkLogContent(w)
+      );
+
+      if (workLogsSearchTerm) {
+        filtered = filtered.filter(w => {
+          const text = `${w.date} ${w.todo || ''} ${w.goal || ''} ${w.issue || ''} ${w.done || ''}`.toLowerCase();
+          return text.includes(workLogsSearchTerm);
+        });
+      }
+
+      filtered.sort((a, b) => b.date.localeCompare(a.date));
+      return filtered;
+    }
+
+    function loadAllWorkLogsFromServer() {
+      if (allWorkLogsLoaded) return Promise.resolve();
+      const btn = document.getElementById('btnLoadMoreWorkLogs');
+      if (btn) btn.innerText = '過去の全記録を読み込み中...';
+      return fetch(`${GAS_API_URL}?action=getAllWorkLogs`)
+        .then(res => res.json())
+        .then(res => {
+          if (res.status === 'success' && Array.isArray(res.data)) {
+            workLogs = res.data;
+            allWorkLogsLoaded = true;
+            hasMoreWorkLogsOnServer = false;
+            saveLocalCache();
+            renderMemberPills();
+            renderPastWorkLogsList();
+          }
+        })
+        .catch(err => console.error('全作業記録読み込みエラー:', err));
+    }
+
+    function loadMorePastWorkLogs() {
+      const currentlyFilteredCount = getFilteredPastWorkLogs().length;
+      if (pastWorkLogsDisplayLimit >= currentlyFilteredCount && hasMoreWorkLogsOnServer && !allWorkLogsLoaded) {
+        pastWorkLogsDisplayLimit += 15;
+        loadAllWorkLogsFromServer();
+      } else {
+        pastWorkLogsDisplayLimit += 15;
+        renderPastWorkLogsList();
+      }
+    }
+
+    function renderPastWorkLogsList() {
+      const container = document.getElementById('pastWorkLogsList');
+      const countEl = document.getElementById('pastWorkLogsCount');
+      const titleEl = document.getElementById('pastWorkLogsTitle');
+      const btnLoadMore = document.getElementById('btnLoadMoreWorkLogs');
+      const member = getMemberById(selectedMemberId);
+
+      titleEl.innerText = member ? `${member.name} の過去記録` : '過去の記録';
+      container.innerHTML = '';
+
+      const filtered = getFilteredPastWorkLogs();
+      countEl.innerText = `${filtered.length}件${hasMoreWorkLogsOnServer && !allWorkLogsLoaded ? '+' : ''}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="color:var(--text-sub); font-size:13px; text-align:center; padding:16px;">過去の記録はありません</div>';
+        if (hasMoreWorkLogsOnServer && !allWorkLogsLoaded) {
+          btnLoadMore.style.display = 'block';
+          btnLoadMore.innerText = 'アーカイブ（前年以前）の記録も読み込む';
+        } else {
+          btnLoadMore.style.display = 'none';
+        }
+        return;
+      }
+
+      const displayList = filtered.slice(0, pastWorkLogsDisplayLimit);
+
+      displayList.forEach(log => {
+        const card = document.createElement('div');
+        card.className = 'past-note-card';
+        const previewText = (log.done || log.todo || log.goal || log.issue || '').replace(/\n+/g, ' ').trim();
+
+        card.innerHTML = `
+          <div class="past-note-header">
+            <div style="flex: 1; min-width: 0;" onclick="togglePastNote(this)">
+              <div class="past-note-meta">
+                <span class="past-note-date">${formatWorkDateLabel(log.date)}</span>
+              </div>
+              <div class="past-note-title-text">${escapeHtml(previewText || '（内容あり）')}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; margin-left: 8px;">
+              <button class="edit-icon-btn" onclick="jumpToWorkDate('${log.date}')" title="この日を編集">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <span style="font-size:12px; color:var(--text-sub);" class="toggle-icon" onclick="togglePastNote(this.parentNode.previousElementSibling)">開く ▼</span>
+            </div>
+          </div>
+          <div class="past-worklog-section-list hidden">
+            ${log.todo ? `<div><div class="past-worklog-block-title">今日のやること</div><div class="past-worklog-block-text">${escapeHtml(log.todo)}</div></div>` : ''}
+            ${log.goal ? `<div><div class="past-worklog-block-title">目標</div><div class="past-worklog-block-text">${escapeHtml(log.goal)}</div></div>` : ''}
+            ${log.issue ? `<div><div class="past-worklog-block-title">課題</div><div class="past-worklog-block-text">${escapeHtml(log.issue)}</div></div>` : ''}
+            ${log.done ? `<div><div class="past-worklog-block-title">今日やったこと</div><div class="past-worklog-block-text">${escapeHtml(log.done)}</div></div>` : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (filtered.length > pastWorkLogsDisplayLimit) {
+        btnLoadMore.style.display = 'block';
+        btnLoadMore.innerText = `過去の記録をもっと見る (残り ${filtered.length - pastWorkLogsDisplayLimit} 件)`;
+      } else if (hasMoreWorkLogsOnServer && !allWorkLogsLoaded) {
+        btnLoadMore.style.display = 'block';
+        btnLoadMore.innerText = 'さらに過去の記録（アーカイブ）を読み込む';
+      } else {
+        btnLoadMore.style.display = 'none';
+      }
+    }
+
+    // メンバー追加・管理モーダル
+    const memberModal = document.getElementById('memberModal');
+    const newMemberNameInput = document.getElementById('newMemberNameInput');
+    const memberManageModal = document.getElementById('memberManageModal');
+
+    memberModal.addEventListener('click', function(e) {
+      if (e.target === memberModal) memberModal.classList.remove('active');
+    });
+    memberManageModal.addEventListener('click', function(e) {
+      if (e.target === memberManageModal) memberManageModal.classList.remove('active');
+    });
+
+    document.getElementById('btnMemberCancel').onclick = () => memberModal.classList.remove('active');
+    document.getElementById('btnMemberManageClose').onclick = () => {
+      memberManageModal.classList.remove('active');
+      ensureValidSelectedMember();
+      renderWorkLogsView();
+    };
+
+    function openAddMemberModal() {
+      newMemberNameInput.value = '';
+      memberModal.classList.add('active');
+      setTimeout(() => newMemberNameInput.focus(), 50);
+    }
+
+    document.getElementById('btnMemberSave').onclick = function() {
+      const name = newMemberNameInput.value.trim();
+      if (!name) return;
+      memberModal.classList.remove('active');
+
+      const tempId = 'member_' + Date.now();
+      const maxOrder = members.reduce((max, m) => Math.max(max, m.order || 0), 0);
+      const newMem = { id: tempId, name, order: maxOrder + 1, hidden: false };
+      members.push(newMem);
+      flushPendingWorkLog();
+      selectedMemberId = tempId;
+      saveLocalCache();
+      renderWorkLogsView();
+
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'addMember', name })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if (res.status === 'success' && res.data && res.data.id) {
+          const idx = members.findIndex(m => m.id === tempId);
+          if (idx >= 0) {
+            members[idx].id = res.data.id;
+            if (selectedMemberId === tempId) selectedMemberId = res.data.id;
+            saveLocalCache();
+            renderMemberPills();
+          }
+        }
+      })
+      .catch(err => console.error('メンバー追加エラー:', err));
+    };
+
+    function openManageMembersModal() {
+      renderMemberManageList();
+      memberManageModal.classList.add('active');
+    }
+
+    function renderMemberManageList() {
+      const list = document.getElementById('memberManageList');
+      list.innerHTML = '';
+
+      members.forEach(m => {
+        const row = document.createElement('div');
+        row.className = 'member-manage-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'member-manage-name';
+        input.value = m.name;
+        input.onchange = () => {
+          const newName = input.value.trim();
+          if (!newName) {
+            input.value = m.name;
+            return;
+          }
+          m.name = newName;
+          saveLocalCache();
+          renderMemberPills();
+          fetch(GAS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ action: 'updateMember', data: { id: m.id, name: newName } })
+          });
+        };
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = `member-toggle-btn ${m.hidden ? 'is-hidden' : 'visible'}`;
+        toggleBtn.innerText = m.hidden ? '非表示中' : '表示中';
+        toggleBtn.onclick = () => {
+          const visibleCount = members.filter(x => !x.hidden).length;
+          if (!m.hidden && visibleCount <= 1) {
+            alert('最低1名は表示状態にしてください。');
+            return;
+          }
+          m.hidden = !m.hidden;
+          saveLocalCache();
+          renderMemberManageList();
+          fetch(GAS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ action: 'updateMember', data: { id: m.id, hidden: m.hidden } })
+          });
+        };
+
+        row.appendChild(input);
+        row.appendChild(toggleBtn);
+        list.appendChild(row);
+      });
+    }
+
+    // ==========================================
     // カレンダーUI機能 & 日本の祝日判定ロジック
     // ==========================================
 
@@ -1792,16 +2407,16 @@
       const holidays = new Set();
       const add = (m, d) => holidays.add(`${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
 
-      add(1, 1);   // 元日
-      add(2, 11);  // 建国記念の日
-      add(2, 23);  // 天皇誕生日
-      add(4, 29);  // 昭和の日
-      add(5, 3);   // 憲法記念日
-      add(5, 4);   // みどりの日
-      add(5, 5);   // こどもの日
-      add(8, 11);  // 山の日
-      add(11, 3);  // 文化の日
-      add(11, 23); // 勤労感謝の日
+      add(1, 1);
+      add(2, 11);
+      add(2, 23);
+      add(4, 29);
+      add(5, 3);
+      add(5, 4);
+      add(5, 5);
+      add(8, 11);
+      add(11, 3);
+      add(11, 23);
 
       const getNthMonday = (m, n) => {
         let count = 0;
@@ -1816,10 +2431,10 @@
         return 0;
       };
 
-      add(1, getNthMonday(1, 2));  // 成人の日
-      add(7, getNthMonday(7, 3));  // 海の日
-      add(9, getNthMonday(9, 3));  // 敬老の日
-      add(10, getNthMonday(10, 2)); // スポーツの日
+      add(1, getNthMonday(1, 2));
+      add(7, getNthMonday(7, 3));
+      add(9, getNthMonday(9, 3));
+      add(10, getNthMonday(10, 2));
 
       const yMod = year - 1980;
       const vernalEquinox = Math.floor(20.8431 + 0.242194 * yMod - Math.floor(yMod / 4));
@@ -1862,6 +2477,22 @@
 
     function changeMonth(delta) {
       currentCalDate.setMonth(currentCalDate.getMonth() + delta);
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - 55);
+      if (currentCalDate < cutoff && hasMoreEventsOnServer && !allEventsLoaded) {
+        allEventsLoaded = true;
+        fetch(`${GAS_API_URL}?action=getAllEvents`)
+          .then(res => res.json())
+          .then(res => {
+            if (res.status === 'success' && Array.isArray(res.data)) {
+              events = res.data;
+              hasMoreEventsOnServer = false;
+              saveLocalCache();
+              renderCalendar();
+            }
+          })
+          .catch(() => {});
+      }
       renderCalendar();
     }
 
@@ -1912,7 +2543,7 @@
 
         const cell = document.createElement('div');
         cell.className = `cal-cell ${colorClass} ${hasEvent ? 'has-event' : ''} ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''}`;
-        
+
         let indicatorHtml = '';
         if (hasEvent) {
           indicatorHtml = `
@@ -1924,7 +2555,7 @@
         }
 
         cell.innerHTML = `<span>${day}</span>${indicatorHtml}`;
-        
+
         cell.onclick = () => {
           selectedCalDateStr = dStr;
           renderCalendar();
@@ -2059,7 +2690,7 @@
       if (!title) return;
       const id = eventIdInput.value;
       const date = eventDateInput.value;
-      
+
       const sH = eventStartHour.value;
       const sM = eventStartMinute.value;
       const startTime = sH ? `${sH}:${sM || '00'}` : '';
