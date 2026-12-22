@@ -1,4 +1,4 @@
-const CACHE_NAME = 'todo-list-v21';
+const CACHE_NAME = 'todo-list-v22';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
